@@ -407,7 +407,7 @@ dependencies = [
 requires-dist = [
     { name = "bleak", specifier = ">=0.21.0" },
     { name = "click", specifier = ">=8.0" },
-    { name = "mcp", specifier = ">=1.2.0" },
+    { name = "mcp", specifier = ">=1.2.0,<2" },
 ]
 
 [[package]]

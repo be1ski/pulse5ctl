@@ -11,13 +11,13 @@ from pulse5.protocol.models import (
 )
 
 __all__ = [
+    "PATTERN_BY_NAME",
+    "THEME_BY_NAME",
     "BrightnessState",
     "ColorEffect",
     "LEDPattern",
     "LEDTheme",
-    "PATTERN_BY_NAME",
     "PulseCodec",
     "PulseConstants",
     "Response",
-    "THEME_BY_NAME",
 ]

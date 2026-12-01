@@ -2,10 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import sys
+from importlib.metadata import version as pkg_version
 
 import click
-
-from importlib.metadata import version as pkg_version
 
 from pulse5 import ble, config
 from pulse5.protocol.codec import PulseCodec

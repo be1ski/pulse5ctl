@@ -12,7 +12,6 @@ import pytest
 from pulse5.ble import DiscoveredDevice, connect, scan, subscribe, write
 from pulse5.protocol.constants import PulseConstants as C
 
-
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
@@ -349,10 +348,10 @@ class TestConnect:
 
         with patch("pulse5.ble._resolve_device", new_callable=AsyncMock, return_value="AA:BB:CC"), \
              patch("pulse5.ble.BleakClient", return_value=mock_client), \
-             patch("pulse5.ble.asyncio.sleep", new_callable=AsyncMock):
-            with pytest.raises(ConnectionError, match="Failed to connect after"):
-                async with connect("AA:BB:CC") as _:
-                    pass
+             patch("pulse5.ble.asyncio.sleep", new_callable=AsyncMock), \
+             pytest.raises(ConnectionError, match="Failed to connect after"):
+            async with connect("AA:BB:CC") as _:
+                pass
 
         assert mock_client.connect.await_count == C.MAX_RECONNECT_ATTEMPTS
 
@@ -369,10 +368,10 @@ class TestConnect:
 
         with patch("pulse5.ble._resolve_device", new_callable=AsyncMock, return_value="AA:BB:CC"), \
              patch("pulse5.ble.BleakClient", return_value=mock_client), \
-             patch("pulse5.ble.asyncio.sleep", side_effect=record_sleep):
-            with pytest.raises(ConnectionError):
-                async with connect("AA:BB:CC") as _:
-                    pass
+             patch("pulse5.ble.asyncio.sleep", side_effect=record_sleep), \
+             pytest.raises(ConnectionError):
+            async with connect("AA:BB:CC") as _:
+                pass
 
         # With MAX_RECONNECT_ATTEMPTS=3, there are 2 retries with exponential backoff
         expected = [C.BASE_RECONNECT_DELAY * (2 ** i) for i in range(C.MAX_RECONNECT_ATTEMPTS - 1)]
@@ -386,10 +385,10 @@ class TestConnect:
 
         with patch("pulse5.ble._resolve_device", new_callable=AsyncMock, return_value="AA:BB:CC"), \
              patch("pulse5.ble.BleakClient", return_value=mock_client), \
-             patch("pulse5.ble.asyncio.sleep", new_callable=AsyncMock):
-            with pytest.raises(ConnectionError, match="Device unreachable"):
-                async with connect("AA:BB:CC") as _:
-                    pass
+             patch("pulse5.ble.asyncio.sleep", new_callable=AsyncMock), \
+             pytest.raises(ConnectionError, match="Device unreachable"):
+            async with connect("AA:BB:CC") as _:
+                pass
 
 
 # ---------------------------------------------------------------------------
