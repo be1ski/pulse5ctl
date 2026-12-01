@@ -151,12 +151,13 @@ jobs:
             desc "Pulse 5 speaker controller — macOS menu bar app"
             homepage "https://github.com/be1ski/pulse5ctl"
 
-            depends_on macos: ">= :ventura"
+            depends_on macos: :ventura
 
             app "pulse5ctl.app"
 
-            postflight do
-              system "xattr", "-cr", "#{appdir}/pulse5ctl.app"
+            postflight_steps do
+              run "/usr/bin/xattr", args: ["-cr", "{{appdir}}/pulse5ctl.app"],
+                                    writable_paths: ["pulse5ctl.app"], writable_base: :appdir
             end
 
             zap trash: [
