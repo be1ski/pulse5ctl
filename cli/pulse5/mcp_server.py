@@ -3,9 +3,9 @@ from __future__ import annotations
 import asyncio
 import sys
 
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer
 
-mcp = FastMCP("pulse5")
+mcp = MCPServer("pulse5")
 
 
 async def _run_pulse5(*args: str) -> str:
