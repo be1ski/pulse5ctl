@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import asyncio
 import platform
+from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
-from typing import AsyncIterator, Callable
 
 from bleak import BleakClient, BleakScanner
 from bleak.backends.device import BLEDevice
@@ -37,7 +37,7 @@ async def _find_connected_peripherals(scanner: BleakScanner) -> list[DiscoveredD
             uuid = str(p.identifier())
             results.append(DiscoveredDevice(address=uuid, name=name, rssi=0))
         return results
-    except Exception:
+    except Exception:  # noqa: BLE001  # best-effort PyObjC lookup; fall back to the scan
         return []
 
 
@@ -92,7 +92,7 @@ async def _resolve_device(address: str) -> BLEDevice | str:
                 name=str(peripheral.name()) if peripheral.name() else "Pulse 5",
                 details=(peripheral, cbmgr),
             )
-    except Exception:
+    except Exception:  # noqa: BLE001, S110  # best-effort PyObjC lookup; fall back to the address
         pass
     return address
 
@@ -112,7 +112,7 @@ async def connect(address: str) -> AsyncIterator[BleakClient]:
                 if client.is_connected:
                     await client.disconnect()
             return
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001  # retry any connect failure, report the last one
             last_error = e
             if attempt < C.MAX_RECONNECT_ATTEMPTS - 1:
                 delay = C.BASE_RECONNECT_DELAY * (2 ** attempt)

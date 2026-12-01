@@ -1,4 +1,4 @@
-from pulse5.protocol.codec import PulseCodec, BrightnessState
+from pulse5.protocol.codec import BrightnessState, PulseCodec
 from pulse5.protocol.constants import PulseConstants as C
 from pulse5.protocol.models import LEDTheme
 
